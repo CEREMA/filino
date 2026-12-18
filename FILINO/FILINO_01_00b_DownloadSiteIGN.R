@@ -5,9 +5,9 @@ cat("FILINO_01_00b_DownloadSiteIGN.R\n")
 ChoixUrl = cbind("npl","mnt","mns","mnh")
 titre="Choix Type produit LidarHD"
 preselec=NULL
-nFILINO=FILINO_BDD(titre,preselec,ChoixUrl)
+nurl=FILINO_BDD(titre,preselec,ChoixUrl)
 
-type_url=ChoixUrl[which(nFILINO>0)]
+type_url=ChoixUrl[which(nurl>0)]
 
 TA_SiteIGN=st_read(file.path(dsnlayerTA,nomTA_SiteIGN))
 

@@ -15,6 +15,20 @@ if(nb_proc==0)
           .combine = 'c',
           .inorder = FALSE) %dopar% 
     {
+      # =========================================================================
+      # 1. ISOLATION TOTALE DE L'ENVIRONNEMENT WINDOWS & GRASS PAR WORKER
+      # =========================================================================
+      worker_id = paste0("worker_", Sys.getpid())
+      worker_env = file.path(SecteurGRASS_, "TEMP_WORKERS", worker_id)
+      dir.create(worker_env, recursive = TRUE, showWarnings = FALSE)
+      
+      # Redirection des dossiers de session propres à ce coeur
+      Sys.setenv(APPDATA     = worker_env)
+      Sys.setenv(USERPROFILE = worker_env)
+      Sys.setenv(TEMP        = worker_env)
+      Sys.setenv(TMP         = worker_env)
+      Sys.setenv(GISRC       = file.path(worker_env, ".grassrc"))
+      
       FILINO_19_14_Herbe_Job(iZone,ZONE)
     }
   

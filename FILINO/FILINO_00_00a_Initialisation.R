@@ -93,7 +93,6 @@ if (Auto[2]==0)
   ZONE=ZONE[which(ZONE$ATRAITER==1),]
 }
 
-
 # Elements à garder en tête
 # La valeur du temps (gps_time) du point correspond au nombre de seconde écoulées depuis le 14/09/2011 a 00:00:00 UTC. 
 # strptime("14/09/2011 00:00:00",format="%d/%m/%Y %H:%M:%S")

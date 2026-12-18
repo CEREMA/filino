@@ -53,6 +53,8 @@ for (iTypeTIN in nTypeTIN)
     }else{
       cat("------ ",nb_proc," CALCULS MODE PARALLELE -------------\n")
       require(foreach)
+      
+      
       cl <- parallel::makeCluster(nb_proc)
       registerDoParallel(cl)
       foreach(idalle = 1:dim(TA_Zone)[1],
@@ -63,6 +65,20 @@ for (iTypeTIN in nTypeTIN)
         # .inorder = FALSE) %dopar% 
         
         {
+          # =========================================================================
+          # 1. ISOLATION TOTALE DE L'ENVIRONNEMENT WINDOWS & GRASS PAR WORKER
+          # =========================================================================
+          worker_id = paste0("worker_", Sys.getpid())
+          worker_env = file.path(SecteurGRASS_, "TEMP_WORKERS", worker_id)
+          dir.create(worker_env, recursive = TRUE, showWarnings = FALSE)
+          
+          # Redirection des dossiers de session propres à ce coeur
+          Sys.setenv(APPDATA     = worker_env)
+          Sys.setenv(USERPROFILE = worker_env)
+          Sys.setenv(TEMP        = worker_env)
+          Sys.setenv(TMP         = worker_env)
+          Sys.setenv(GISRC       = file.path(worker_env, ".grassrc"))
+          
           FILINO_11_07_Job(idalle,TA_Zone,NomDirMNTTIN,type,TA,TAPtsVirtu,listeMasq2,Masques2Mer)
         }
       

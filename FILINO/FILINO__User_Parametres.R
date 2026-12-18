@@ -157,7 +157,7 @@ Mini <- -100; Maxi <- 5; PasDz <- c(0.05, 0.1, 0.2, 0.5, 1, 2, 5)  # Multi-Topog
 # Matrice des configurations processeurs (par type de machine)
 nb_proc_Filino=rbind(
   cbind(0,  1,  1,  1,  2),#1
-  cbind(0,  2,  2,  2,  2),#2
+  cbind(0,  2,  2,  2,  100),#2
   cbind(0,  6, 15, 20, 50),#3  #FILINO_03_01a_MasqueDalle.R
   cbind(0,NaN,NaN,NaN,NaN),#4
   cbind(0,NaN,NaN,NaN,NaN),#5
@@ -166,7 +166,7 @@ nb_proc_Filino=rbind(
   cbind(0,  9, 15, 10, 65),#8  #FILINO_08_06_TA_PtsVirtuelsLaz
   cbind(0,NaN,NaN,NaN,NaN),#9
   cbind(0,  6, 15, 10, 65),#10 #FILINO_10_04_ExtraitLazPonts_Pilotage
-  cbind(0,  1,  4, 3, 50),#11 #FILINO_11_07_CreationMNT_TIN.R
+  cbind(0,  1,  4, 3, 60),#11 #FILINO_11_07_CreationMNT_TIN.R
   cbind(0,  8, 15, 10, 50),#12 #FILINO_12_08_CreationMNT_Raster.R limité par accès au disque si pas SSD
   cbind(0,  6, 15, 10, 16),#13
   cbind(0,NaN,NaN,NaN,NaN),#14
