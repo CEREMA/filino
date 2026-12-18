@@ -3,15 +3,12 @@ library(xml2)
 library(sf)
 
 # URL GetCapabilities
-url <- "https://data.geopf.fr/wfs/ows?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities"
 url <- "https://data.geopf.fr/wfs/ows?VERSION=2.0.0"
 # layer_names[490]
-layer_name <- "IGNF_NUAGES-DE-POINTS-LIDAR-HD:dalle"
 layer_name="IGNF_LIDAR-HD_METADONNEE:metadata"
 
 # Export
-dsnexport="H:\\LidarHD_DC_CarteSocle\\TA_IGN_WFS\\TA_Lidar"
-dsnexport="C:\\AFFAIRES\\FILINO_MAMP_reste\\TA_IGN_WFS\\TA_Lidar"
+dsnexport="H:\\LidarHD_2026\\TA_IGN_WFS"
 
 if (!file.exists(dsnexport)){dir.create(dsnexport,recursive = T)}
 
@@ -42,7 +39,7 @@ dalles_lidar <- st_read(
 dim(dalles_lidar)
 
 cat("# Recupération de la couche WFS\n")
-nomexport=paste0(dsnexport,format(Sys.time(),format="%Y%m%d_%H%M%S"),"_IGN.gpkg")
+nomexport=file.path(dsnexport,paste0(basename(dsnexport),format(Sys.time(),format="%Y%m%d_%H%M%S"),"_IGN.gpkg"))
 st_write(dalles_lidar,nomexport, delete_dsn = T,delete_layer = T, quiet = T)
 
 # triturage du lidarHD - inutile pour d'autres couches
